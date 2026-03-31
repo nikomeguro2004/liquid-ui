@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Liquid Spatial Engine",
-  description: "Cursor-driven spatial interaction engine with WebGL displacement and magnetic physics.",
+  title: "Cursor Interaction Surface",
+  description: "Fullscreen shader-driven cursor interaction surface with ping-pong GPU simulation.",
 };
 
 export default function RootLayout({
@@ -27,7 +27,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }

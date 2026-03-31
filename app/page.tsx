@@ -1,5 +1,5 @@
-import InteractivePage from "./InteractivePage";
+import { InteractionSurface } from "./interaction/InteractionSurface";
 
 export default function Home() {
-  return <InteractivePage />;
+  return <InteractionSurface />;
 }

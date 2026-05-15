@@ -65,7 +65,7 @@ const DEFAULT_PIGMENT_STATE: PigmentState = {
   clickPulse: 0,
 };
 
-const PIGMENT_COUNT = 6;
+const PIGMENT_COUNT = 9;
 
 const InteractionContext = createContext<InteractionContextValue | null>(null);
 

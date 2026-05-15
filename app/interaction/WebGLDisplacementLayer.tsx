@@ -69,8 +69,12 @@ void main() {
 
   float leftZone = smoothstep(0.22, 0.02, abs(uv.x - 0.18));
   float rightZone = smoothstep(0.22, 0.02, abs(uv.x - 0.82));
+  float topZone = smoothstep(0.22, 0.02, abs(uv.y - 0.18));
+  float bottomZone = smoothstep(0.22, 0.02, abs(uv.y - 0.82));
   injectedForce += tangentDir * influence * leftZone * 0.0022;
   injectedForce -= tangentDir * influence * rightZone * 0.0022;
+  injectedForce += tangentDir * influence * topZone * 0.0022;
+  injectedForce -= tangentDir * influence * bottomZone * 0.0022;
 
   float edgeDist = min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y));
   float edgeMask = 1.0 - smoothstep(0.0, 0.08, edgeDist);
@@ -160,7 +164,8 @@ void main() {
     sin(weaveUv.x * 270.0 + velocity.y * 9.0) *
     sin(weaveUv.y * 210.0 - velocity.x * 8.0);
   float silkB = sin((weaveUv.x + weaveUv.y) * 320.0) * sin((weaveUv.x - weaveUv.y) * 160.0);
-  float weave = silkA * 0.65 + silkB * 0.35;
+  float silkC = sin(weaveUv.x * 500.0) * sin(weaveUv.y * 500.0);
+  float weave = silkA * 0.5 + silkB * 0.3 + silkC * 0.2;
   color += activePigment * weave * influence * 0.0031;
 
   color *= mix(0.99955, 0.99845, activity);
@@ -195,7 +200,11 @@ void main() {
   float energy = field.z;
 
   vec2 displacedUv = clamp(uv + velocity * (0.0055 + energy * 0.019), vec2(0.0), vec2(1.0));
-  vec3 colorBase = texture2D(colorTexture, displacedUv).rgb;
+  vec2 aberrationOffset = velocity * energy * 0.003;
+  vec3 colorBase;
+  colorBase.r = texture2D(colorTexture, clamp(displacedUv + aberrationOffset, vec2(0.0), vec2(1.0))).r;
+  colorBase.g = texture2D(colorTexture, displacedUv).g;
+  colorBase.b = texture2D(colorTexture, clamp(displacedUv - aberrationOffset, vec2(0.0), vec2(1.0))).b;
 
   vec2 flow = normalize(velocity + vec2(0.0001, 0.0001));
   vec2 crossFlow = vec2(-flow.y, flow.x);
@@ -278,6 +287,9 @@ const PIGMENT_PALETTE = [
   new THREE.Color(1.0, 0.55, 0.16),
   new THREE.Color(0.24, 0.96, 0.52),
   new THREE.Color(1.0, 0.24, 0.62),
+  new THREE.Color(1.0, 0.84, 0.0), // Gold
+  new THREE.Color(0.36, 0.0, 1.0), // Deep Purple
+  new THREE.Color(0.0, 0.8, 0.4), // Emerald Green
 ];
 
 export function WebGLDisplacementLayer() {
